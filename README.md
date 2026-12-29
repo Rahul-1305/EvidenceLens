@@ -172,26 +172,22 @@ curl -X POST http://127.0.0.1:8001/api/ask \
 
 If `EVIDENCE_API_KEY` is configured, pass `Authorization: Bearer YOUR_KEY` to /api routes or unlock the web interface using that key. In API docs, use the Authorize control. Use synthetic data for demos; a shared API key authenticates access to the whole installation, not separate users.
 
-## GitHub publishing and development
+## Clone and develop
 
-The extracted folder is a complete standalone repository. Create a new empty GitHub repository (for example **evidencelens-rag**) and upload this folder's contents, including .github/workflows/ci.yml. Never upload .env, local_data, or .venv. CI automatically runs tests, checks dashboard JavaScript and saves the benchmark report as an artifact. Git commands:
+Clone this public repository to work on EvidenceLens locally:
 
 ```bash
-git init
-git add .
-git commit -m "Build EvidenceLens document-grounded RAG workspace"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/evidencelens-rag.git
-git push -u origin main
+git clone https://github.com/Rahul-1305/EvidenceLens.git
+cd EvidenceLens
 ```
 
-Use your real repository URL. Choose a license before making it public. The original project code was authored for this portfolio rather than copied from an existing repository.
+Follow the quick-start and testing steps above. Never commit `.env`, `local_data`, or `.venv`. The GitHub Actions workflow runs tests, checks dashboard JavaScript, and saves the benchmark report as an artifact. No software license has been selected.
 
 ## Safety, limitations and scope
 
 This is a finished **local portfolio application**, not a certified production enterprise system. It lacks real per-user authentication/authorization, encryption-at-rest, robust public-upload sandboxing, OCR, malware scanning, distributed retrieval, independent model evaluation and operational SLAs. The optional key protects API routes as a single workspace; collections organize data but are not independent authorization domains. Documents and saved answers are stored locally in plaintext SQLite; logical deletion is not secure forensic erasure. Use only permitted files. Dense search is capped by a 3,000-chunk collection limit. FTS5 corpus-wide ranking statistics may be influenced by other collections, although returned content is scoped.
 
-The local extractive model does not synthesize across multiple passages; it chooses a relevant sentence and may abstain on paraphrases. Quote validation confirms existence and ID linkage, not entailment, and prompt-injection detection is a heuristic rather than a security guarantee. For public deployments add TLS, identity/RBAC, user-scoped authorization, upload sandboxing, rate limits, backups and model/service observability. The default launcher and Compose bind locally. No remote service or GitHub repository has been published on your behalf.
+The local extractive model does not synthesize across multiple passages; it chooses a relevant sentence and may abstain on paraphrases. Quote validation confirms existence and ID linkage, not entailment, and prompt-injection detection is a heuristic rather than a security guarantee. For public deployments add TLS, identity/RBAC, user-scoped authorization, upload sandboxing, rate limits, backups and model/service observability. The default launcher and Compose bind locally. This source repository is public; the application itself is not deployed as a public service.
 
 Reference API docs:
 - Ollama structured outputs: https://docs.ollama.com/capabilities/structured-outputs
